@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="login-body">
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-brand">
+          <div class="brand-icon">📊</div>
+          <h1>AdminPanel</h1>
+        </div>
+        <p class="welcome-text">Welcome back, Admin</p>
+
+        <form id="loginForm">
+          <div class="input-group">
+            <span class="input-icon">👤</span>
+            <input
+              type="text"
+              id="username"
+              placeholder="Username"
+              value="admin"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <span class="input-icon">🔒</span>
+            <input
+              type="password"
+              id="password"
+              placeholder="Password"
+              value="admin123"
+              required
+            />
+            <span class="password-toggle" onclick="togglePassword()">👁️</span>
+          </div>
+
+          <div class="login-options">
+            <label class="checkbox-label">
+              <input type="checkbox" id="rememberMe" /> Remember me
+            </label>
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="login-btn" id="loginBtn">
+            <span>Login</span>
+          </button>
+
+          <div id="loginError" class="login-error hidden"></div>
+        </form>
+
+        <div class="login-footer">
+          <small>© All Rights Reserved | Admin Panel</small>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      if (localStorage.getItem('isLoggedIn') === 'true') {
+        window.location.href = '/dashboard';
+      }
+
+      if (localStorage.getItem('rememberedUser')) {
+        document.getElementById('username').value =
+          localStorage.getItem('rememberedUser');
+        document.getElementById('rememberMe').checked = true;
+      }
+
+      function togglePassword() {
+        const passwordInput = document.getElementById('password');
+        const toggleBtn = document.querySelector('.password-toggle');
+        if (passwordInput.type === 'password') {
+          passwordInput.type = 'text';
+          toggleBtn.textContent = '🙈';
+        } else {
+          passwordInput.type = 'password';
+          toggleBtn.textContent = '👁️';
+        }
+      }
+
+      document
+        .getElementById('loginForm')
+        .addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const username = document.getElementById('username').value;
+          const password = document.getElementById('password').value;
+          const rememberMe = document.getElementById('rememberMe').checked;
+          const loginBtn = document.getElementById('loginBtn');
+          const errorDiv = document.getElementById('loginError');
+
+          loginBtn.innerHTML =
+            '<span class="loading-spinner-small"></span> Logging in...';
+          loginBtn.disabled = true;
+          errorDiv.classList.add('hidden');
+
+          try {
+            const response = await fetch('/api/login', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ username, password }),
+            });
+            const data = await response.json();
+
+            if (data.success) {
+              if (rememberMe) {
+                localStorage.setItem('rememberedUser', username);
+              } else {
+                localStorage.removeItem('rememberedUser');
+              }
+              localStorage.setItem('isLoggedIn', 'true');
+              localStorage.setItem('adminName', data.user?.name || 'Admin');
+              window.location.href = '/dashboard';
+            } else {
+              errorDiv.textContent = data.message || 'Invalid credentials';
+              errorDiv.classList.remove('hidden');
+              loginBtn.innerHTML = '<span>Login</span>';
+              loginBtn.disabled = false;
+            }
+          } catch (error) {
+            errorDiv.textContent = 'Login failed. Please try again.';
+            errorDiv.classList.remove('hidden');
+            loginBtn.innerHTML = '<span>Login</span>';
+            loginBtn.disabled = false;
+          }
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="logo">
+            <span class="logo-icon">📊</span>
+            <h2>AdminPanel</h2>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button class="nav-item active" data-page="dashboard">
+            <span class="nav-icon">📈</span>
+            <span>Dashboard</span>
+          </button>
+          <button class="nav-item" data-page="articles">
+            <span class="nav-icon">📝</span>
+            <span>Articles</span>
+          </button>
+          <button class="nav-item" data-page="live">
+            <span class="nav-icon">🔴</span>
+            <span>Show Live</span>
+          </button>
+          <button class="nav-item" data-page="ads">
+            <span class="nav-icon">📢</span>
+            <span>Ads</span>
+          </button>
+          <button class="nav-item" data-page="users">
+            <span class="nav-icon">👥</span>
+            <span>Users</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="admin-info" id="adminInfo">👤 <strong>ADMIN</strong></div>
+          <button id="logoutBtn" class="logout-btn">🚪 Logout</button>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-content">
+        <header class="main-header">
+          <h1 id="pageTitle">Dashboard</h1>
+        </header>
+        <div id="pageContent" class="page-content">
+          <div class="loading-container">
+            <div class="loading-spinner"></div>
+            <p>Loading...</p>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- MODAL -->
+    <div id="modalOverlay" class="modal-overlay hidden">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 id="modalTitle"></h3>
+          <button id="closeModalBtn" class="modal-close">&times;</button>
+        </div>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+  </body>
+</html>
